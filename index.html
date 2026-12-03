@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mohamed Ayhem Bireche — Vidéo de présentation</title>
+<meta name="description" content="Vidéo de présentation de Mohamed Ayhem Bireche, alternant ingénieur automatisme : Industrie 4.0, SCADA, GTC/GTB.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1220">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mohamed Ayhem Bireche — Vidéo de présentation">
+<meta property="og:description" content="Alternant ingénieur automatisme · Industrie 4.0 · SCADA · GTC/GTB">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#101c34; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.14);
+  --text:#f4f7fb; --muted:#a9b6cb; --accent:#22d3ee; --accent2:#4f6bff;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{
+  margin:0; min-height:100vh; min-height:100svh; color:var(--text);
+  font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  background:radial-gradient(1100px 600px at 50% -10%,#1a2c52 0%,var(--bg) 60%) fixed,var(--bg);
+  display:flex; justify-content:center; align-items:flex-start;
+  padding:max(16px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));
+}
+main{width:100%; max-width:440px; display:flex; flex-direction:column; gap:18px; align-items:center}
+header{width:100%; text-align:center}
+.eyebrow{
+  display:inline-block; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--accent); margin:6px 0 8px;
+}
+h1{margin:0; font-size:clamp(24px,6.4vw,30px); line-height:1.15; letter-spacing:-.01em; font-weight:750}
+.headline{margin:8px auto 0; color:var(--muted); font-size:15px; line-height:1.45; max-width:34ch; text-wrap:balance}
+.player{
+  position:relative; width:min(100%, calc((100svh - 230px) * 9 / 16)); min-width:240px;
+  aspect-ratio:9/16; border-radius:24px; overflow:hidden; background:#000;
+  box-shadow:0 18px 50px rgba(0,0,0,.55), 0 0 0 1px var(--line);
+}
+video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; display:block}
+.play{
+  position:absolute; inset:0; display:grid; place-items:start center; padding-top:22%; border:0; cursor:pointer;
+  background:linear-gradient(180deg,rgba(11,18,32,.05),rgba(11,18,32,.35));
+  transition:opacity .25s ease; -webkit-tap-highlight-color:transparent;
+}
+.play[hidden]{display:none}
+.play span{
+  width:84px; height:84px; border-radius:50%; display:grid; place-items:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 10px 30px rgba(34,211,238,.35), inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .15s ease;
+}
+.play:hover span,.play:focus-visible span{transform:scale(1.06)}
+.play:focus-visible{outline:3px solid var(--accent); outline-offset:-3px}
+.play svg{width:34px; height:34px; margin-left:4px; fill:#fff}
+.actions{display:flex; flex-wrap:wrap; gap:10px; justify-content:center}
+.actions:empty{display:none}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:999px; text-decoration:none;
+  font-weight:650; font-size:15px; color:var(--text); background:var(--card); border:1px solid var(--line);
+}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2)); border-color:transparent; color:#06101f}
+.btn:hover{filter:brightness(1.1)}
+footer{margin-top:4px; text-align:center; font-size:12.5px; line-height:1.5; color:#8393ad; max-width:38ch}
+@media (min-width:700px){ body{align-items:center} main{gap:22px} .player{width:min(100%, calc((100vh - 250px) * 9 / 16))} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="eyebrow">Vidéo de présentation</span>
+    <h1 id="name">Mohamed Ayhem Bireche</h1>
+    <p class="headline" id="headline">Alternant ingénieur automatisme · Industrie&nbsp;4.0 · SCADA · GTC/GTB</p>
+  </header>
+
+  <div class="player">
+    <video id="v" controls playsinline preload="metadata" poster="poster.jpg" aria-label="Vidéo de présentation de Mohamed Ayhem Bireche">
+      <source src="video.mp4" type="video/mp4">
+      Votre navigateur ne sait pas lire cette vidéo. <a href="video.mp4">Télécharger la vidéo</a>.
+    </video>
+    <button class="play" id="play" type="button" aria-label="Lire la vidéo">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span>
+    </button>
+  </div>
+
+  <div class="actions" id="actions"></div>
+
+  <footer>
+    Cette page prévient anonymement son auteur de votre visite (heure, type d'appareil, lecture de la vidéo).
+    Aucun nom ni adresse IP ne lui est transmis. L'envoi passe par le service ntfy.sh.
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===== À PERSONNALISER ===== */
+  var CONFIG = {
+    // Canal de notification ntfy (sert de « mot de passe » : ne le partage pas). Laisse vide pour désactiver les notifications.
+    ntfyTopic: 'ayhem-cv-m4y2lea6vzlenoab',
+    // Boutons facultatifs sous la vidéo (laisse vide pour ne rien afficher)
+    contact: { email: '', linkedin: '' }
+  };
+  /* =========================== */
+
+  var NTFY = 'https://ntfy.sh/';
+  var OWNER_KEY = 'vcv_owner', LAST_KEY = 'vcv_last_open', WINDOW_MS = 30 * 60 * 1000;
+  var q = new URLSearchParams(location.search);
+
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  // ?me=1 : ce navigateur ne déclenche plus de notifications (visites du propriétaire). ?me=0 : réactive.
+  if (q.get('me') === '1') store.set(OWNER_KEY, '1');
+  if (q.get('me') === '0') store.del(OWNER_KEY);
+
+  var ua = navigator.userAgent || '';
+  var isOwner = store.get(OWNER_KEY) === '1';
+  var isBot = !!navigator.webdriver ||
+    /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|embedly|pingdom|monitor/i.test(ua);
+  var canNotify = !!CONFIG.ntfyTopic && !isOwner && !isBot;
+
+  /* ---------- Libellés ---------- */
+  function device() {
+    var os = /iPhone|iPad/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' :
+             /Macintosh|Mac OS/.test(ua) ? 'Mac' : /CrOS/.test(ua) ? 'ChromeOS' : /Linux/.test(ua) ? 'Linux' : 'appareil inconnu';
+    return os + (/Mobi|Android|iPhone|iPad/.test(ua) ? ' (mobile)' : ' (ordinateur)');
+  }
+  function source() {
+    var s = (q.get('s') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
+    var names = { qr: 'QR code du CV', linkedin: 'LinkedIn', email: 'e-mail', mail: 'e-mail', cv: 'CV' };
+    return s ? (names[s] || s) : 'lien direct';
+  }
+  function when() {
+    try {
+      return new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return new Date().toISOString(); }
+  }
+  function mmss(t) { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+
+  /* ---------- Envoi (ntfy, sans compte ni serveur) ---------- */
+  function publish(o) {
+    if (!CONFIG.ntfyTopic) return;
+    try {
+      fetch(NTFY, { method: 'POST', mode: 'cors', keepalive: true,
+        body: JSON.stringify(Object.assign({ topic: CONFIG.ntfyTopic }, o)) }).catch(function () {});
+    } catch (e) {}
+  }
+  function beacon(text) {
+    if (!canNotify) return;
+    try {
+      if (!(navigator.sendBeacon && navigator.sendBeacon(NTFY + CONFIG.ntfyTopic, text))) {
+        fetch(NTFY + CONFIG.ntfyTopic, { method: 'POST', mode: 'cors', keepalive: true, body: text }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  /* ---------- Ouverture de la page ---------- */
+  function notifyOpen() {
+    if (!canNotify) return;
+    var now = Date.now(), last = parseInt(store.get(LAST_KEY) || '0', 10);
+    if (now - last < WINDOW_MS) return;            // une seule alerte d'ouverture par visiteur toutes les 30 min
+    store.set(LAST_KEY, String(now));
+    publish({
+      title: '👀 Ta vidéo vient d\'être ouverte',
+      message: source() + ' · ' + device() + ' · ' + when(),
+      tags: ['eyes'], priority: 3
+    });
+  }
+  var armed = false;
+  function arm() {
+    if (armed) return; armed = true;
+    setTimeout(notifyOpen, 2000);                  // ignore les passages éclair (robots, aperçus de liens)
+  }
+  if (document.visibilityState === 'visible') arm();
+  else document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') arm(); });
+
+  // ?test=1 : envoie une notification de test (même en mode propriétaire)
+  if (q.get('test') === '1' && CONFIG.ntfyTopic) {
+    publish({ title: '✅ Test : les notifications fonctionnent', message: 'Ce message prouve que ta page peut te prévenir. ' + device(), tags: ['white_check_mark'], priority: 3 });
+  }
+
+  /* ---------- Lecteur ---------- */
+  var v = document.getElementById('v'), playBtn = document.getElementById('play');
+  var started = false, finished = false, summarySent = false, maxT = 0;
+
+  function startPlayback() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  playBtn.addEventListener('click', startPlayback);
+  v.addEventListener('play', function () {
+    playBtn.hidden = true;
+    if (started) return; started = true;
+    if (canNotify) publish({ title: '▶️ Quelqu\'un regarde ta vidéo', message: source() + ' · ' + device(), tags: ['arrow_forward'], priority: 3 });
+  });
+  v.addEventListener('timeupdate', function () { if (v.currentTime > maxT) maxT = v.currentTime; });
+  v.addEventListener('ended', function () {
+    playBtn.hidden = false; finished = true;
+    if (canNotify && !summarySent) {
+      summarySent = true;
+      publish({ title: '✅ Vidéo regardée en entier', message: source() + ' · ' + device(), tags: ['white_check_mark'], priority: 4 });
+    }
+  });
+  function leaving() {
+    if (!started || finished || summarySent || maxT < 3) return;
+    summarySent = true;
+    var d = v.duration || 0, pct = d ? Math.round(100 * maxT / d) : 0;
+    beacon('⏱ A regardé ' + pct + ' % de la vidéo (' + mmss(maxT) + (d ? ' sur ' + mmss(d) : '') + ') puis a quitté la page.');
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leaving(); });
+  window.addEventListener('pagehide', leaving);
+
+  /* ---------- Boutons de contact (facultatifs) ---------- */
+  var actions = document.getElementById('actions');
+  function addBtn(label, href, primary) {
+    var a = document.createElement('a'); a.className = 'btn' + (primary ? ' primary' : ''); a.textContent = label; a.href = href;
+    if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
+    actions.appendChild(a);
+  }
+  if (CONFIG.contact.email) addBtn('Me contacter', 'mailto:' + CONFIG.contact.email, true);
+  if (CONFIG.contact.linkedin) addBtn('LinkedIn', CONFIG.contact.linkedin, false);
+})();
+</script>
+</body>
+</html>
