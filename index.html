@@ -91,8 +91,9 @@ footer{margin-top:4px; text-align:center; font-size:12.5px; line-height:1.5; col
   <div class="actions" id="actions"></div>
 
   <footer>
-    Cette page prévient anonymement son auteur de votre visite (heure, type d'appareil, lecture de la vidéo).
-    Aucun nom ni adresse IP ne lui est transmis. L'envoi passe par le service ntfy.sh.
+    Cette page prévient son auteur de votre visite : heure, type d'appareil, ville approximative et nom du réseau,
+    lecture de la vidéo. Aucun nom ni adresse IP ne lui est transmis. Votre adresse IP est vue, comme sur tout site web,
+    par le service de localisation ipwho.is et par le service d'envoi ntfy.sh.
   </footer>
 </main>
 
@@ -105,6 +106,9 @@ footer{margin-top:4px; text-align:center; font-size:12.5px; line-height:1.5; col
     // Canal de notification ntfy (sert de « mot de passe » : ne le partage pas). Laisse vide pour désactiver les notifications.
     ntfyTopic: 'ayhem-cv-m4y2lea6vzlenoab',
     // Boutons facultatifs sous la vidéo (laisse vide pour ne rien afficher)
+    // Ville approximative + nom du réseau du visiteur (déduits de son adresse IP) dans la notification. true / false.
+    // L'adresse IP elle-même n'est jamais envoyée dans la notification.
+    geo: true,
     contact: { email: '', linkedin: '' }
   };
   /* =========================== */
@@ -164,16 +168,43 @@ footer{margin-top:4px; text-align:center; font-size:12.5px; line-height:1.5; col
     } catch (e) {}
   }
 
+  /* ---------- Ville + réseau du visiteur (facultatif, jamais bloquant) ---------- */
+  var geoText = '', geoState = 0, geoWaiters = [];   // geoState : 0 = pas lancé, 1 = en cours, 2 = terminé
+  function ensureGeo(cb) {
+    if (!CONFIG.geo || geoState === 2) return cb();
+    geoWaiters.push(cb);
+    if (geoState === 1) return;
+    geoState = 1;
+    var fired = false;
+    function flush() { if (fired) return; fired = true; var w = geoWaiters; geoWaiters = []; w.forEach(function (f) { f(); }); }
+    var timer = setTimeout(flush, 2500);             // au-delà, on envoie sans ville plutôt que de perdre l'alerte
+    try {
+      fetch('https://ipwho.is/?fields=success,country_code,city,connection', { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j || !j.success) return;
+          var place = [j.city, j.country_code ? '(' + j.country_code + ')' : ''].filter(Boolean).join(' ');
+          var net = (j.connection && (j.connection.org || j.connection.isp)) || '';
+          geoText = [place, net].filter(Boolean).join(' · ').slice(0, 80);   // jamais d'adresse IP ici
+        })
+        .catch(function () {})
+        .then(function () { geoState = 2; clearTimeout(timer); flush(); });
+    } catch (e) { geoState = 2; clearTimeout(timer); flush(); }
+  }
+  function line() { return [source(), device(), geoText].filter(Boolean).join(' · '); }
+
   /* ---------- Ouverture de la page ---------- */
   function notifyOpen() {
     if (!canNotify) return;
     var now = Date.now(), last = parseInt(store.get(LAST_KEY) || '0', 10);
     if (now - last < WINDOW_MS) return;            // une seule alerte d'ouverture par visiteur toutes les 30 min
     store.set(LAST_KEY, String(now));
-    publish({
-      title: '👀 Ta vidéo vient d\'être ouverte',
-      message: source() + ' · ' + device() + ' · ' + when(),
-      tags: ['eyes'], priority: 3
+    ensureGeo(function () {
+      publish({
+        title: '👀 Ta vidéo vient d\'être ouverte',
+        message: line() + ' · ' + when(),
+        tags: ['eyes'], priority: 3
+      });
     });
   }
   var armed = false;
@@ -186,7 +217,9 @@ footer{margin-top:4px; text-align:center; font-size:12.5px; line-height:1.5; col
 
   // ?test=1 : envoie une notification de test (même en mode propriétaire)
   if (q.get('test') === '1' && CONFIG.ntfyTopic) {
-    publish({ title: '✅ Test : les notifications fonctionnent', message: 'Ce message prouve que ta page peut te prévenir. ' + device(), tags: ['white_check_mark'], priority: 3 });
+    ensureGeo(function () {
+      publish({ title: '✅ Test : les notifications fonctionnent', message: 'Ce message prouve que ta page peut te prévenir. ' + [device(), geoText].filter(Boolean).join(' · '), tags: ['white_check_mark'], priority: 3 });
+    });
   }
 
   /* ---------- Lecteur ---------- */
@@ -198,21 +231,21 @@ footer{margin-top:4px; text-align:center; font-size:12.5px; line-height:1.5; col
   v.addEventListener('play', function () {
     playBtn.hidden = true;
     if (started) return; started = true;
-    if (canNotify) publish({ title: '▶️ Quelqu\'un regarde ta vidéo', message: source() + ' · ' + device(), tags: ['arrow_forward'], priority: 3 });
+    if (canNotify) ensureGeo(function () { publish({ title: '▶️ Quelqu\'un regarde ta vidéo', message: line(), tags: ['arrow_forward'], priority: 3 }); });
   });
   v.addEventListener('timeupdate', function () { if (v.currentTime > maxT) maxT = v.currentTime; });
   v.addEventListener('ended', function () {
     playBtn.hidden = false; finished = true;
     if (canNotify && !summarySent) {
       summarySent = true;
-      publish({ title: '✅ Vidéo regardée en entier', message: source() + ' · ' + device(), tags: ['white_check_mark'], priority: 4 });
+      ensureGeo(function () { publish({ title: '✅ Vidéo regardée en entier', message: line(), tags: ['white_check_mark'], priority: 4 }); });
     }
   });
   function leaving() {
     if (!started || finished || summarySent || maxT < 3) return;
     summarySent = true;
     var d = v.duration || 0, pct = d ? Math.round(100 * maxT / d) : 0;
-    beacon('⏱ A regardé ' + pct + ' % de la vidéo (' + mmss(maxT) + (d ? ' sur ' + mmss(d) : '') + ') puis a quitté la page.');
+    beacon('⏱ A regardé ' + pct + ' % de la vidéo (' + mmss(maxT) + (d ? ' sur ' + mmss(d) : '') + ') puis a quitté la page.' + (geoText ? ' · ' + geoText : ''));
   }
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leaving(); });
   window.addEventListener('pagehide', leaving);
