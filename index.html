@@ -48,15 +48,15 @@ video:-webkit-full-screen{object-fit:contain; background:#000}
 }
 .play[hidden]{display:none}
 .play span{
-  position:absolute; left:calc(50% - 42px); top:calc(72% - 42px);
-  width:84px; height:84px; border-radius:50%; display:grid; place-items:center;
+  position:absolute; left:calc(50% - 36px); top:calc(50% - 36px);
+  width:72px; height:72px; border-radius:50%; display:grid; place-items:center;
   background:linear-gradient(135deg,var(--accent),var(--accent2));
   box-shadow:0 10px 30px rgba(34,211,238,.35), inset 0 1px 0 rgba(255,255,255,.35);
   transition:transform .15s ease;
 }
 .play:hover span,.play:focus-visible span{transform:scale(1.06)}
 .play:focus-visible{outline:3px solid var(--accent); outline-offset:-3px}
-.play svg{width:34px; height:34px; margin-left:4px; fill:#fff}
+.play svg{width:30px; height:30px; margin-left:3px; fill:#fff}
 .actions{display:flex; flex-wrap:wrap; gap:10px; justify-content:center}
 .actions:empty{display:none}
 .btn{
@@ -235,7 +235,7 @@ footer{margin-top:4px; text-align:center; font-size:12.5px; line-height:1.5; col
   });
   v.addEventListener('timeupdate', function () { if (v.currentTime > maxT) maxT = v.currentTime; });
   v.addEventListener('ended', function () {
-    playBtn.hidden = false; finished = true;
+    finished = true;
     if (canNotify && !summarySent) {
       summarySent = true;
       ensureGeo(function () { publish({ title: '✅ Vidéo regardée en entier', message: line(), tags: ['white_check_mark'], priority: 4 }); });
