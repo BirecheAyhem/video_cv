@@ -79,7 +79,7 @@ footer{margin-top:4px; text-align:center; font-size:12.5px; line-height:1.5; col
   </header>
 
   <div class="player">
-    <video id="v" controls playsinline preload="metadata" poster="poster.jpg" aria-label="Vidéo de présentation de Mohamed Ayhem Bireche">
+    <video id="v" controls controlsList="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="metadata" poster="poster.jpg" aria-label="Vidéo de présentation de Mohamed Ayhem Bireche">
       <source src="video.mp4" type="video/mp4">
       Votre navigateur ne sait pas lire cette vidéo. <a href="video.mp4">Télécharger la vidéo</a>.
     </video>
@@ -214,6 +214,15 @@ footer{margin-top:4px; text-align:center; font-size:12.5px; line-height:1.5; col
     var d = v.duration || 0, pct = d ? Math.round(100 * maxT / d) : 0;
     beacon('⏱ A regardé ' + pct + ' % de la vidéo (' + mmss(maxT) + (d ? ' sur ' + mmss(d) : '') + ') puis a quitté la page.');
   }
+  // Pas de plein écran : si un navigateur l'active malgré tout, on en sort aussitôt
+  function noFullscreen() {
+    try {
+      if (document.fullscreenElement === v && document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitFullscreenElement === v && document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } catch (e) {}
+  }
+  document.addEventListener('fullscreenchange', noFullscreen);
+  document.addEventListener('webkitfullscreenchange', noFullscreen);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leaving(); });
   window.addEventListener('pagehide', leaving);
 
